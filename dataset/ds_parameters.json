@@ -1,0 +1,37 @@
+{
+	"name": "ds_parameters",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_adls",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Json",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": "parameter.json",
+				"fileSystem": "parameter"
+			}
+		},
+		"schema": {
+			"type": "object",
+			"properties": {
+				"params": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"properties": {
+							"source_url": {
+								"type": "string"
+							},
+							"sink_file": {
+								"type": "string"
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
