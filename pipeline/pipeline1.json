@@ -5,11 +5,9 @@
 			{
 				"name": "ForEach",
 				"type": "ForEach",
-				"state": "Inactive",
-				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
-						"activity": "Lookup1",
+						"activity": "get_parameter",
 						"dependencyConditions": [
 							"Succeeded"
 						]
@@ -25,8 +23,6 @@
 						{
 							"name": "Copy data",
 							"type": "Copy",
-							"state": "Inactive",
-							"onInactiveMarkAs": "Succeeded",
 							"dependsOn": [],
 							"policy": {
 								"timeout": "0.12:00:00",
@@ -97,7 +93,7 @@
 				}
 			},
 			{
-				"name": "Lookup1",
+				"name": "get_parameter",
 				"type": "Lookup",
 				"dependsOn": [],
 				"policy": {
