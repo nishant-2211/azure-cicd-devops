@@ -1,0 +1,15 @@
+{
+	"name": "adfstoragenishantdev",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Enabled",
+			"editable": true
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "5f8e970e-59c8-47a9-a1fb-ff1bb8bc349f",
+		"tenantId": "f86ce07d-412a-47dc-8646-2c44c4ef8f79"
+	}
+}
