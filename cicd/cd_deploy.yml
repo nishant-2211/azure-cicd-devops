@@ -30,7 +30,7 @@ steps:
     ScriptPath: "$(Pipeline.Workspace)/ArmTemplate/PrePostDeploymentScript.ps1"
     scriptArguments:
       -ArmTemplate "$(Pipeline.Workspace)/ArmTemplate/ARMTemplateForFactory.json"
-      -ArmTemplateParameters $(Build.Repository.LocalPath)/cicd/ARMParams/${{ parameters.Environment }}.json
+      -ArmTemplateParameters $(Build.Repository.LocalPath)/cicd/ARMparams/${{ parameters.Environment }}.json
       -ResourceGroupName ${{ parameters.ResourceGroup }}
       -DataFactoryName ${{ parameters.DataFactory }}
       -predeployment $true
@@ -47,7 +47,7 @@ steps:
     location: 'canadacentral'
     templateLocation: 'Linked artifact'
     csmFile: '$(Pipeline.Workspace)/ArmTemplate/ARMTemplateForFactory.json'
-    csmParametersFile: '$(Build.Repository.LocalPath)/cicd/ARMParams/${{ parameters.Environment }}.json'
+    csmParametersFile: '$(Build.Repository.LocalPath)/cicd/ARMparams/${{ parameters.Environment }}.json'
     deploymentMode: 'Incremental'
 
 - task: AzurePowerShell@5
@@ -60,7 +60,7 @@ steps:
     ScriptPath: "$(Pipeline.Workspace)/ArmTemplate/PrePostDeploymentScript.ps1"
     scriptArguments:
       -ArmTemplate "$(Pipeline.Workspace)/ArmTemplate/ARMTemplateForFactory.json"
-      -ArmTemplateParameters $(Build.Repository.LocalPath)/cicd/ARMParams/${{ parameters.Environment }}.json
+      -ArmTemplateParameters $(Build.Repository.LocalPath)/cicd/ARMparams/${{ parameters.Environment }}.json
       -ResourceGroupName ${{ parameters.ResourceGroup }}
       -DataFactoryName ${{ parameters.DataFactory }}
       -predeployment $false
